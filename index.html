@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Master Musical Chairs</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Daily Master</h1>
+          <p>Musical Chairs</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="header-cycle" class="pill"></span>
+        <button id="toggle-admin" class="ghost-btn" type="button">Manage roster</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="start-screen" class="screen is-active">
+        <div class="card start-card">
+          <p class="kicker">Today's daily</p>
+          <h2 class="display">Who runs standup?</h2>
+          <p class="lede">Six people. Five chairs. One demon hand.</p>
+
+          <div class="stat-row">
+            <div class="stat">
+              <span class="stat-label">Active</span>
+              <span class="stat-value" id="start-active">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Waiting</span>
+              <span class="stat-value" id="start-waiting">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Cycle</span>
+              <span class="stat-value" id="start-cycle">1</span>
+            </div>
+          </div>
+
+          <div class="roster-section">
+            <h3 class="section-title">Eligible this round</h3>
+            <div id="start-roster" class="roster"></div>
+          </div>
+
+          <div class="cta-row">
+            <button id="start-button" class="primary-btn" type="button">
+              <span>Start selection</span>
+              <span class="arrow">→</span>
+            </button>
+            <p id="start-warning" class="warning hidden">
+              Need at least two enabled people. Open <strong>Manage roster</strong> to add some.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen">
+        <div id="game-root"></div>
+      </section>
+
+      <section id="result-screen" class="screen">
+        <div class="card result-card">
+          <div class="winner-frame">
+            <div id="result-avatar" class="pixel-avatar avatar-xl"></div>
+          </div>
+          <p class="kicker">Daily Master</p>
+          <h2 class="display" id="result-name"></h2>
+          <p class="lede" id="result-time"></p>
+          <p id="result-cycle" class="cycle-progress"></p>
+          <p id="result-cycle-note" class="cycle-note hidden"></p>
+          <div class="actions">
+            <button id="result-next" class="primary-btn" type="button">
+              <span>Play next round</span>
+              <span class="arrow">→</span>
+            </button>
+            <button id="result-back" class="ghost-btn" type="button">Back to start</button>
+          </div>
+        </div>
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <aside id="admin-root" aria-hidden="true"></aside>
+    <div id="admin-scrim" class="scrim" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
